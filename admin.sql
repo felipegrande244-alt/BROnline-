@@ -34,4 +34,4 @@ return bal; end $$;
 revoke all on function public.is_admin(),public.admin_list(text,text,integer),public.admin_credit(uuid,bigint,text,uuid) from public,anon,authenticated;
 grant execute on function public.is_admin(),public.admin_list(text,text,integer),public.admin_credit(uuid,bigint,text,uuid) to authenticated;
 -- Após cadastrar sua conta, substitua SEU_USUARIO e execute separadamente:
--- insert into public.admin_users select id from auth.users where email='SEU_USUARIO@login.brasileiro-online.invalid' on conflict do nothing;
+-- insert into public.admin_users select id from auth.users where email='SEU_USUARIO@bronline.netlify.app' on conflict do nothing;
