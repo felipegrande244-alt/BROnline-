@@ -1,0 +1,14 @@
+BRASILEIRO ONLINE 9 — SIMULADOR VIRTUAL
+1. Extraia o ZIP inteiro. Crie um projeto Supabase. Execute INSTALAR-BANCO.sql no SQL Editor. Pode ser executado novamente sem zerar saldos.
+2. Authentication > Providers > Email: habilite email, desative confirmação de email. O usuário é convertido internamente em usuario@login.brasileiro-online.invalid; não há recuperação por email. Se o Supabase rejeitar o domínio sintético, será necessário configurar uma estratégia de autenticação alternativa. Use senha exclusiva e forte.
+3. Envie a pasta inteira para um repositório Git privado. Importe na Netlify (não use Drop). A raiz deve conter netlify.toml, public e netlify. Não altere o diretório de publicação public.
+4. Na Netlify configure as variáveis SUPABASE_URL, SUPABASE_ANON_KEY (chave pública anon) e SUPABASE_SERVICE_ROLE_KEY (chave secreta service_role). Nunca publique a última no HTML ou Git. Faça deploy de produção.
+5. Abra /.netlify/functions/config e /.netlify/functions/market no seu domínio: devem retornar configuração pública e 20 cotações. Cadastre seu usuário na página inicial.
+6. No SQL Editor, execute a linha abaixo substituindo SEU_USUARIO pelo seu usuário em minúsculas:
+insert into public.admin_users select id from auth.users where email='SEU_USUARIO@login.brasileiro-online.invalid' on conflict do nothing;
+7. Acesse /admin.html, entre com sua conta e adicione créditos virtuais. Novas contas começam em zero. Teste compra, venda, retirada superior ao saldo e acesso negado para conta comum.
+8. Confira os logs da função agendada update (a cada hora em produção). ESPN é não oficial; consulta últimos sete dias, reconhece fases quando explicitamente disponíveis. Títulos, eliminações e rebaixamentos não são detectados automaticamente. Lista de clubes não conferida nesta revisão. Gráficos ilustrativos. Planos gratuitos têm limites.
+9. Não há dinheiro real. Não há senha administrativa padrão. O pacote foi validado sintaticamente, não conectado a um Supabase real. Teste em produção antes de divulgar.
+
+VERSÃO 10 — PWA ANDROID
+Mantenha as configurações existentes do Supabase e Netlify. Publique o pacote inteiro pelo Git. No Chrome Android, abra o endereço HTTPS publicado e toque em Instalar aplicativo quando aparecer, ou no menu ⋮ > Adicionar à tela inicial / Instalar aplicativo. O navegador controla a disponibilidade do botão. O aplicativo abre em modo standalone quando instalado. Sem internet, mostra aviso; não armazena respostas privadas nem permite negociar offline. Não é APK e não inclui notificações push. Teste a instalação em um Android real antes de divulgar.
